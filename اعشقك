@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>يا سلمى... هتبقي فالنتايني؟ 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Tajawal', system-ui, sans-serif;
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 50%, #ff9a8b 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+    }
+    h1 {
+      font-size: 4rem;
+      margin: 20px 15px;
+      text-shadow: 4px 4px 15px rgba(0,0,0,0.4);
+      animation: pulse 2.5s infinite;
+    }
+    .buttons {
+      position: relative;
+      margin: 60px 0;
+    }
+    button {
+      padding: 18px 60px;
+      font-size: 2.2rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+    #yesBtn {
+      background: #ff3366;
+      color: white;
+      margin: 0 80px;
+    }
+    #yesBtn:hover {
+      transform: scale(1.2);
+      background: #e91e63;
+      box-shadow: 0 20px 45px rgba(233,30,99,0.6);
+    }
+    #noBtn {
+      background: #455a64;
+      color: white;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    #noBtn:hover {
+      background: #37474f;
+    }
+    .hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      font-size: 2.5rem;
+      animation: fall linear infinite;
+      opacity: 0.9;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-120vh) rotate(0deg); }
+      100% { transform: translateY(120vh) rotate(1080deg); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 2.8rem; }
+      button { font-size: 1.8rem; padding: 15px 45px; }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <h1>يا <span style="color:#ffeb3b;">سلمى</span> يا قلبي 💕<br>هتبقي فالنتايني ولا إيه يا حياتي؟ 🥹😍</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">أيوة طبعًا يا روحي! 💖💍</button>
+    <button id="noBtn">لأ</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const hearts = document.getElementById('hearts');
+
+    // زر لا يهرب لما الماوس يقرب
+    document.addEventListener('mousemove', (e) => {
+      const rect = noBtn.getBoundingClientRect();
+      const dist = Math.hypot(e.clientX - (rect.left + rect.width/2), e.clientY - (rect.top + rect.height/2));
+      if (dist < 150) {
+        let newX = rect.left + (Math.random() > 0.5 ? 220 : -220) + (Math.random()*100 - 50);
+        let newY = rect.top + (Math.random() > 0.5 ? 220 : -220) + (Math.random()*100 - 50);
+        newX = Math.max(60, Math.min(window.innerWidth - 240, newX));
+        newY = Math.max(60, Math.min(window.innerHeight - 140, newY));
+        noBtn.style.left = newX + 'px';
+        noBtn.style.top = newY + 'px';
+        noBtn.style.position = 'fixed';
+        noBtn.style.transform = 'none';
+      }
+    });
+
+    // لما تضغط أيوة
+    yesBtn.addEventListener('click', () => {
+      alert("ياهوووو يا سلمى يا نور عيوني! 🥹💞\nده أحلى قرار في الدنيا كلها\nبحبك أوي أوي يا حياتي... فالنتاين ده وباقي العمر معاكي 🌹😘");
+    });
+
+    // قلوب تتساقط
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = ['❤️','💖','💕','💗','💘'][Math.floor(Math.random()*5)];
+      heart.style.left = Math.random()*100 + 'vw';
+      heart.style.animationDuration = (Math.random()*5 + 5) + 's';
+      heart.style.fontSize = (Math.random()*2 + 1.5) + 'rem';
+      heart.style.color = `hsl(${Math.random()*40 + 330}, 95%, 65%)`;
+      hearts.appendChild(heart);
+      setTimeout(() => heart.remove(), 9000);
+    }
+    setInterval(createHeart, 350);
+  </script>
+
+</body>
+</html>
